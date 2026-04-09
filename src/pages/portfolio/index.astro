@@ -1,0 +1,39 @@
+---
+import Base from '@/layouts/Base.astro'
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import PortfolioFilter from '@/components/islands/PortfolioFilter'
+import { getProjects } from '@/lib/content'
+
+const projects = await getProjects()
+
+const projectsData = projects.map((p) => ({
+  slug: p.id,
+  title: p.data.title,
+  category: p.data.category,
+  year: p.data.year,
+  location: p.data.location,
+  coverImage: p.data.coverImage,
+  isPrivate: p.data.isPrivate,
+  area: p.data.area,
+}))
+---
+
+<Base title="Портфолио" description="Все проекты FL Bureau — жилые, коммерческие и общественные интерьеры.">
+  <div class="pt-28 md:pt-36 pb-10 container-pad max-w-[1440px] mx-auto">
+    <Breadcrumbs crumbs={[{ label: 'Портфолио' }]} />
+
+    <div class="mt-8 mb-12">
+      <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-3">
+        Наши работы
+      </p>
+      <h1 class="font-display text-5xl md:text-6xl font-light leading-tight tracking-tight text-[--color-text]">
+        Портфолио
+      </h1>
+      <p class="mt-4 font-sans text-base text-[--color-text-muted] max-w-xl leading-relaxed">
+        {projects.length} проектов — жилые дома и квартиры, коммерческие пространства, общественные объекты.
+      </p>
+    </div>
+
+    <PortfolioFilter projects={projectsData} client:load />
+  </div>
+</Base>

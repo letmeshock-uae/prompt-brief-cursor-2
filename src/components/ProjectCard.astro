@@ -1,0 +1,58 @@
+---
+import type { Project } from '@/lib/content'
+
+interface Props {
+  project: Project
+  index?: number
+}
+
+const { project, index = 0 } = Astro.props
+const { title, category, year, coverImage, isPrivate, location } = project.data
+
+const categoryLabels: Record<string, string> = {
+  residential: 'Жилой',
+  commercial: 'Коммерческий',
+  public: 'Общественный',
+}
+---
+
+<article
+  class="group relative overflow-hidden rounded-card bg-[--color-surface] shadow-sm transition-shadow duration-500 hover:shadow-lg reveal"
+  style={`transition-delay: ${index * 80}ms`}
+>
+  <a href={`/portfolio/${project.id}`} class="block">
+    <!-- Image -->
+    <div class="aspect-[4/3] overflow-hidden relative">
+      <img
+        src={coverImage}
+        alt={title}
+        class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        loading="lazy"
+      />
+      {isPrivate && (
+        <div
+          class="absolute inset-0 flex flex-col items-center justify-center gap-3"
+          style="backdrop-filter: blur(12px); background: var(--color-blur-cover);"
+        >
+          <span class="font-sans text-xs uppercase tracking-widest text-[--color-text-muted]">
+            Проект доступен по запросу
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-pill border border-[--color-border] px-4 py-2 font-sans text-xs font-medium text-[--color-text-muted] bg-[--color-bg]">
+            Запросить доступ
+          </span>
+        </div>
+      )}
+    </div>
+
+    <!-- Info -->
+    <div class="p-5">
+      <p class="font-sans text-xs uppercase tracking-widest text-[--color-text-muted]">
+        {categoryLabels[category]} · {year}
+        {location && ` · ${location}`}
+      </p>
+      <h3 class="mt-1.5 font-display text-xl leading-tight text-[--color-text] group-hover:text-[--color-primary] transition-colors duration-300">
+        {title}
+      </h3>
+    </div>
+  </a>
+</article>

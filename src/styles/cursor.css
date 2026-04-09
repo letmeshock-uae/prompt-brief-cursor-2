@@ -1,0 +1,52 @@
+@media (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+
+  .cursor-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 150ms var(--ease-out-expo), opacity 200ms ease;
+    will-change: transform;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 400ms var(--ease-out-expo),
+                width 300ms var(--ease-out-expo),
+                height 300ms var(--ease-out-expo),
+                border-color 200ms ease,
+                background 200ms ease;
+    will-change: transform;
+  }
+
+  body.cursor-hover .cursor-ring {
+    width: 56px;
+    height: 56px;
+    border-color: var(--color-accent);
+  }
+
+  body.cursor-text .cursor-ring {
+    width: 80px;
+    height: 80px;
+    background: var(--color-primary);
+    opacity: 0.08;
+    border: none;
+  }
+
+  body.cursor-hidden .cursor-dot,
+  body.cursor-hidden .cursor-ring {
+    opacity: 0;
+  }
+}

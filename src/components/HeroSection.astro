@@ -1,0 +1,70 @@
+---
+interface Props {
+  headline?: string
+  subline?: string
+  videoPoster?: string
+  eyebrow?: string
+}
+
+const {
+  headline = 'Создаём пространства,\nкоторые живут',
+  subline,
+  videoPoster,
+  eyebrow,
+} = Astro.props
+---
+
+<section class="relative h-screen min-h-[600px] flex items-center overflow-hidden bg-[--color-text]">
+  <!-- Video / poster background -->
+  <div class="absolute inset-0">
+    <video
+      class="h-full w-full object-cover opacity-60"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster={videoPoster ?? 'https://picsum.photos/1920/1080?random=999'}
+    >
+      <!-- No src — use poster only in MVP; replace with real video path -->
+    </video>
+    <!-- Gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[rgba(28,26,24,0.7)] via-[rgba(28,26,24,0.3)] to-transparent"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 container-pad max-w-[1440px] mx-auto">
+    {eyebrow && (
+      <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-primary-dim] mb-4">
+        {eyebrow}
+      </p>
+    )}
+    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-light leading-tight tracking-tight text-white max-w-3xl whitespace-pre-line">
+      {headline}
+    </h1>
+    {subline && (
+      <p class="mt-6 font-sans text-lg text-[rgba(247,244,240,0.75)] max-w-xl leading-relaxed">
+        {subline}
+      </p>
+    )}
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a
+        href="/portfolio"
+        class="inline-flex items-center gap-2 rounded-pill bg-[--color-primary] px-7 py-3.5 font-sans text-sm font-medium text-white tracking-wide transition-all duration-300 hover:bg-[--color-accent] active:scale-[0.97]"
+      >
+        Смотреть портфолио
+      </a>
+      <a
+        href="/contacts"
+        class="inline-flex items-center gap-2 rounded-pill border border-[rgba(247,244,240,0.4)] bg-transparent px-7 py-3.5 font-sans text-sm font-medium text-white tracking-wide transition-all duration-300 hover:border-white hover:bg-[rgba(247,244,240,0.1)] active:scale-[0.97]"
+      >
+        Связаться
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white opacity-60">
+    <span class="font-sans text-xs tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-10 bg-white animate-bounce origin-top"></div>
+  </div>
+</section>

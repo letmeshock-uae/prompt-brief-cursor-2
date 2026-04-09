@@ -1,0 +1,84 @@
+---
+import Base from '@/layouts/Base.astro'
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import ServiceAccordion from '@/components/islands/ServiceAccordion'
+import { getServices } from '@/lib/content'
+
+const services = await getServices()
+const servicesData = services
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({
+    id: s.slug,
+    title: s.data.title,
+    description: s.data.description,
+    stages: s.data.stages,
+    price: s.data.price,
+  }))
+---
+
+<Base
+  title="Услуги"
+  description="Проектирование интерьеров и архитектурный дизайн от FL Bureau — полный цикл от концепции до реализации."
+>
+  <div class="pt-28 md:pt-36 container-pad max-w-[1440px] mx-auto">
+    <Breadcrumbs crumbs={[{ label: 'Услуги' }]} />
+
+    <div class="mt-10 mb-16">
+      <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-4">
+        Что мы делаем
+      </p>
+      <h1 class="font-display text-5xl md:text-6xl font-light leading-tight tracking-tight text-[--color-text] max-w-2xl">
+        Услуги бюро
+      </h1>
+      <p class="mt-6 font-sans text-lg text-[--color-text-muted] leading-relaxed max-w-xl">
+        Полный цикл проектирования — от первого разговора до приёмки объекта. Или отдельные этапы — там, где это нужно.
+      </p>
+    </div>
+
+    <!-- Accordion -->
+    <div class="max-w-3xl">
+      <ServiceAccordion services={servicesData} client:visible />
+    </div>
+
+    <!-- Process -->
+    <section class="py-20 mt-12 border-t border-[--color-border]">
+      <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-4 reveal">
+        Как мы работаем
+      </p>
+      <h2 class="font-display text-4xl md:text-5xl font-light leading-tight tracking-tight text-[--color-text] mb-12 reveal max-w-xl">
+        Прозрачный процесс
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[
+          { step: '1', title: 'Встреча', body: 'Знакомимся, обсуждаем задачу и бюджет. Первая встреча бесплатна.' },
+          { step: '2', title: 'Концепция', body: 'Разрабатываем несколько вариантов — планировка, образ, материалы.' },
+          { step: '3', title: 'Проект', body: 'Полная документация для строительства: чертежи, спецификации, 3D.' },
+          { step: '4', title: 'Реализация', body: 'Авторский надзор, координация подрядчиков, контроль качества.' },
+        ].map((item, i) => (
+          <div class="reveal" style={`transition-delay: ${i * 80}ms`}>
+            <p class="font-display text-5xl font-light text-[--color-primary] opacity-30 leading-none mb-4">{item.step}</p>
+            <h3 class="font-display text-xl font-light text-[--color-text] mb-2">{item.title}</h3>
+            <p class="font-sans text-sm text-[--color-text-muted] leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 mb-8 text-center border-t border-[--color-border]">
+      <h2 class="font-display text-4xl font-light leading-tight text-[--color-text] mb-4">
+        Нужна консультация?
+      </h2>
+      <p class="font-sans text-base text-[--color-text-muted] mb-8 max-w-sm mx-auto">
+        Расскажите о проекте — предложим формат и оценку.
+      </p>
+      <a
+        href="/contacts"
+        class="inline-flex items-center gap-2 rounded-pill bg-[--color-primary] px-8 py-4 font-sans text-sm font-medium text-white tracking-wide transition-all duration-300 hover:bg-[--color-accent]"
+      >
+        Написать нам
+      </a>
+    </section>
+  </div>
+</Base>

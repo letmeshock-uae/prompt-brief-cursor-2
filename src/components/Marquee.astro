@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: string[]
+}
+const { items } = Astro.props
+// Duplicate items for seamless loop
+const doubled = [...items, ...items]
+---
+
+<div class="overflow-hidden border-y border-[--color-border] py-5 bg-[--color-surface]">
+  <div class="marquee-track">
+    {doubled.map((item) => (
+      <span class="font-display text-lg font-light italic text-[--color-text-muted] px-10 flex-shrink-0">
+        {item}
+        <span class="mx-6 text-[--color-primary]">·</span>
+      </span>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,133 @@
+---
+interface Props {
+  transparent?: boolean
+}
+const { transparent = false } = Astro.props
+
+const navLinks = [
+  { href: '/portfolio', label: 'Портфолио' },
+  { href: '/about', label: 'О бюро' },
+  { href: '/services', label: 'Услуги' },
+  { href: '/journal', label: 'Журнал' },
+  { href: '/contacts', label: 'Контакты' },
+]
+
+const pathname = Astro.url.pathname
+---
+
+<header
+  id="navbar"
+  class:list={[
+    'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
+    transparent ? 'bg-transparent' : 'bg-[--color-bg] border-b border-[--color-border]',
+  ]}
+  data-transparent={transparent}
+>
+  <div class="container-pad flex h-16 md:h-20 items-center justify-between max-w-[1440px] mx-auto">
+    <!-- Logo -->
+    <a href="/" class="font-display text-xl md:text-2xl font-light tracking-tight text-[--color-text] hover:text-[--color-primary] transition-colors">
+      FL Bureau
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'font-sans text-sm font-medium tracking-wide transition-colors duration-200',
+            pathname === link.href || pathname.startsWith(link.href + '/')
+              ? 'text-[--color-primary]'
+              : 'text-[--color-text-muted] hover:text-[--color-text]',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/contacts"
+        class="inline-flex items-center gap-2 rounded-pill bg-[--color-primary] px-5 py-2.5 font-sans text-sm font-medium text-white transition-all duration-300 hover:bg-[--color-accent] active:scale-[0.97]"
+      >
+        Связаться
+      </a>
+    </nav>
+
+    <!-- Mobile burger -->
+    <button
+      id="burger-btn"
+      aria-label="Открыть меню"
+      aria-expanded="false"
+      class="md:hidden flex flex-col gap-1.5 p-2"
+    >
+      <span class="burger-line block h-px w-6 bg-current transition-all duration-300"></span>
+      <span class="burger-line block h-px w-6 bg-current transition-all duration-300"></span>
+      <span class="burger-line block h-px w-4 bg-current transition-all duration-300"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile overlay menu -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 bg-[--color-bg] flex flex-col justify-center items-center gap-8 translate-x-full transition-transform duration-500 ease-out-expo md:hidden"
+  aria-hidden="true"
+>
+  <nav class="flex flex-col items-center gap-6">
+    {navLinks.map((link, i) => (
+      <a
+        href={link.href}
+        class="font-display text-4xl font-light text-[--color-text] hover:text-[--color-primary] transition-colors mobile-nav-link"
+        style={`transition-delay: ${i * 60}ms`}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+  <a
+    href="/contacts"
+    class="mt-4 inline-flex items-center gap-2 rounded-pill bg-[--color-primary] px-8 py-3 font-sans text-base font-medium text-white transition-all duration-300 hover:bg-[--color-accent]"
+  >
+    Связаться
+  </a>
+</div>
+
+<script>
+  const navbar = document.getElementById('navbar')!
+  const burgerBtn = document.getElementById('burger-btn')!
+  const mobileMenu = document.getElementById('mobile-menu')!
+  const isTransparent = navbar.dataset.transparent === 'true'
+
+  // Scroll behaviour
+  if (isTransparent) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('bg-[--color-bg]', 'border-b', 'border-[--color-border]')
+        navbar.classList.remove('bg-transparent')
+      } else {
+        navbar.classList.remove('bg-[--color-bg]', 'border-b', 'border-[--color-border]')
+        navbar.classList.add('bg-transparent')
+      }
+    }, { passive: true })
+  }
+
+  // Burger toggle
+  let open = false
+  burgerBtn.addEventListener('click', () => {
+    open = !open
+    burgerBtn.setAttribute('aria-expanded', String(open))
+    mobileMenu.setAttribute('aria-hidden', String(!open))
+    document.body.style.overflow = open ? 'hidden' : ''
+    mobileMenu.style.transform = open ? 'translateX(0)' : 'translateX(100%)'
+  })
+
+  // Close on link click
+  mobileMenu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      open = false
+      burgerBtn.setAttribute('aria-expanded', 'false')
+      mobileMenu.setAttribute('aria-hidden', 'true')
+      document.body.style.overflow = ''
+      mobileMenu.style.transform = 'translateX(100%)'
+    })
+  })
+</script>

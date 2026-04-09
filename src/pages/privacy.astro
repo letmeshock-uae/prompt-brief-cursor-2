@@ -1,0 +1,45 @@
+---
+import Base from '@/layouts/Base.astro'
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+
+const year = new Date().getFullYear()
+---
+
+<Base title="Политика конфиденциальности" description="Политика конфиденциальности FL Bureau">
+  <div class="pt-28 md:pt-36 pb-20 container-pad max-w-[1440px] mx-auto">
+    <Breadcrumbs crumbs={[{ label: 'Политика конфиденциальности' }]} />
+
+    <h1 class="mt-8 mb-8 font-display text-4xl font-light tracking-tight text-[--color-text]">
+      Политика конфиденциальности
+    </h1>
+
+    <div class="max-w-2xl font-sans text-sm text-[--color-text-muted] leading-relaxed space-y-6">
+      <p class="text-[--color-text-subtle] text-xs">Последнее обновление: январь {year}</p>
+
+      <section>
+        <h2 class="font-display text-xl font-light text-[--color-text] mb-3">1. Какие данные мы собираем</h2>
+        <p>При заполнении контактной формы на сайте мы собираем имя, email, телефон и текст вашего сообщения. Мы не собираем данные без вашего явного согласия.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-light text-[--color-text] mb-3">2. Как мы используем данные</h2>
+        <p>Данные используются исключительно для ответа на ваш запрос и организации встречи. Мы не передаём данные третьим лицам и не используем их в маркетинговых целях без вашего согласия.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-light text-[--color-text] mb-3">3. Cookies</h2>
+        <p>Сайт использует технические cookies, необходимые для корректной работы. Аналитические cookies не используются.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-light text-[--color-text] mb-3">4. Ваши права</h2>
+        <p>Вы вправе запросить удаление, изменение или экспорт своих данных, написав на <a href="mailto:hello@fl-bureau.ru" class="text-[--color-primary] hover:underline">hello@fl-bureau.ru</a>.</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-light text-[--color-text] mb-3">5. Контакты</h2>
+        <p>По вопросам обработки персональных данных: <a href="mailto:hello@fl-bureau.ru" class="text-[--color-primary] hover:underline">hello@fl-bureau.ru</a></p>
+      </section>
+    </div>
+  </div>
+</Base>

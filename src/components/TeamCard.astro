@@ -1,0 +1,32 @@
+---
+import { render } from '@/lib/content'
+import type { TeamMember } from '@/lib/content'
+
+interface Props {
+  member: TeamMember
+  index?: number
+}
+
+const { member, index = 0 } = Astro.props
+const { name, role, photo } = member.data
+const { Content } = await render(member)
+---
+
+<article
+  class="reveal"
+  style={`transition-delay: ${index * 100}ms`}
+>
+  <div class="aspect-[3/4] overflow-hidden rounded-card mb-5">
+    <img
+      src={photo}
+      alt={name}
+      class="h-full w-full object-cover"
+      loading="lazy"
+    />
+  </div>
+  <h3 class="font-display text-xl font-light text-[--color-text]">{name}</h3>
+  <p class="font-sans text-xs uppercase tracking-widest text-[--color-primary] mt-1 mb-3">{role}</p>
+  <div class="font-sans text-sm text-[--color-text-muted] leading-relaxed prose-sm">
+    <Content />
+  </div>
+</article>

@@ -1,0 +1,70 @@
+---
+import Base from '@/layouts/Base.astro'
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import ContactForm from '@/components/islands/ContactForm'
+
+const subject = Astro.url.searchParams.get('subject') ?? ''
+---
+
+<Base
+  title="Контакты"
+  description="Напишите нам — обсудим ваш проект. Первая встреча бесплатна."
+>
+  <div class="pt-28 md:pt-36 container-pad max-w-[1440px] mx-auto">
+    <Breadcrumbs crumbs={[{ label: 'Контакты' }]} />
+
+    <div class="mt-10 mb-16">
+      <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-4">
+        Свяжитесь с нами
+      </p>
+      <h1 class="font-display text-5xl md:text-6xl font-light leading-tight tracking-tight text-[--color-text]">
+        Начнём разговор
+      </h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-16 pb-20">
+      <!-- Form -->
+      <div>
+        <ContactForm prefilledSubject={subject} client:load />
+      </div>
+
+      <!-- Contact info -->
+      <aside class="space-y-8">
+        <div>
+          <p class="font-sans text-xs uppercase tracking-widest text-[--color-text-subtle] mb-3">Email</p>
+          <a href="mailto:hello@fl-bureau.ru" class="font-display text-xl font-light text-[--color-text] hover:text-[--color-primary] transition-colors">
+            hello@fl-bureau.ru
+          </a>
+        </div>
+        <div>
+          <p class="font-sans text-xs uppercase tracking-widest text-[--color-text-subtle] mb-3">Телефон</p>
+          <a href="tel:+74951234567" class="font-display text-xl font-light text-[--color-text] hover:text-[--color-primary] transition-colors">
+            +7 (495) 123-45-67
+          </a>
+        </div>
+        <div>
+          <p class="font-sans text-xs uppercase tracking-widest text-[--color-text-subtle] mb-3">Адрес</p>
+          <p class="font-sans text-base text-[--color-text-muted] leading-relaxed">
+            Москва, Россия<br />
+            По предварительной записи
+          </p>
+        </div>
+        <div>
+          <p class="font-sans text-xs uppercase tracking-widest text-[--color-text-subtle] mb-3">Время ответа</p>
+          <p class="font-sans text-base text-[--color-text-muted]">
+            В течение одного рабочего дня
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-[--color-border]">
+          <p class="font-sans text-xs uppercase tracking-widest text-[--color-text-subtle] mb-3">Социальные сети</p>
+          <div class="flex gap-4">
+            <a href="#" class="font-sans text-sm text-[--color-text-muted] hover:text-[--color-primary] transition-colors">Instagram</a>
+            <a href="#" class="font-sans text-sm text-[--color-text-muted] hover:text-[--color-primary] transition-colors">Pinterest</a>
+            <a href="#" class="font-sans text-sm text-[--color-text-muted] hover:text-[--color-primary] transition-colors">Behance</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

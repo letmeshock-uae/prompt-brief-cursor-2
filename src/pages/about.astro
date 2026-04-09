@@ -1,0 +1,113 @@
+---
+import Base from '@/layouts/Base.astro'
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import TeamCard from '@/components/TeamCard.astro'
+import { getTeam } from '@/lib/content'
+
+const team = await getTeam()
+---
+
+<Base
+  title="О бюро"
+  description="FL Bureau — история, ценности и команда. Бюро архитектуры и дизайна с 2015 года."
+>
+  <div class="pt-28 md:pt-36 container-pad max-w-[1440px] mx-auto">
+    <Breadcrumbs crumbs={[{ label: 'О бюро' }]} />
+
+    <!-- Intro -->
+    <div class="mt-10 mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-4">
+          О бюро
+        </p>
+        <h1 class="font-display text-5xl md:text-6xl font-light leading-tight tracking-tight text-[--color-text]">
+          Пространство — это <em class="italic">форма мысли</em>
+        </h1>
+        <p class="mt-6 font-sans text-lg text-[--color-text-muted] leading-relaxed">
+          FL Bureau основано в 2015 году в Москве. За девять лет мы реализовали более 120 проектов — от частных квартир до общественных пространств районного масштаба.
+        </p>
+        <p class="mt-4 font-sans text-base text-[--color-text-muted] leading-relaxed">
+          Нас интересует пространство, которое остаётся красивым и функциональным через 20 лет. Мы работаем с натуральными материалами, честной архитектурой и решениями, которые не требуют объяснений.
+        </p>
+      </div>
+      <div class="aspect-[4/3] overflow-hidden rounded-card">
+        <img
+          src="https://picsum.photos/800/600?random=401"
+          alt="Студия FL Bureau"
+          class="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <!-- Philosophy -->
+    <section class="py-20 border-t border-[--color-border]">
+      <div class="max-w-3xl">
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-4 reveal">
+          Философия
+        </p>
+        <h2 class="font-display text-4xl md:text-5xl font-light leading-tight tracking-tight text-[--color-text] mb-8 reveal">
+          Три принципа, которые определяют всё
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+        {[
+          {
+            num: '01',
+            title: 'Честность материала',
+            body: 'Мы не имитируем. Бетон — бетон, дерево — дерево, камень — камень. Каждый материал выбирается за свои собственные качества, а не за способность притворяться чем-то другим.',
+          },
+          {
+            num: '02',
+            title: 'Свет как архитектура',
+            body: 'Пространство без хорошего света — не пространство. Мы проектируем свет параллельно с планировкой: дневной, вечерний, искусственный — каждый сценарий.',
+          },
+          {
+            num: '03',
+            title: 'Долговечность над трендом',
+            body: 'Хороший интерьер не должен «устаревать» каждые пять лет. Мы избегаем решений, которые сегодня выглядят актуально, а через три года — как снимок прошлого.',
+          },
+        ].map((item, i) => (
+          <div class="reveal" style={`transition-delay: ${i * 100}ms`}>
+            <p class="font-display text-6xl font-light text-[--color-primary] opacity-40 leading-none mb-4">{item.num}</p>
+            <h3 class="font-display text-xl font-light text-[--color-text] mb-3">{item.title}</h3>
+            <p class="font-sans text-sm text-[--color-text-muted] leading-relaxed">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="py-20 border-t border-[--color-border]">
+      <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-4">
+        Команда
+      </p>
+      <h2 class="font-display text-4xl md:text-5xl font-light leading-tight tracking-tight text-[--color-text] mb-12 reveal">
+        Люди, которые делают
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        {team.map((member, i) => (
+          <TeamCard member={member} index={i} />
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 border-t border-[--color-border] text-center">
+      <h2 class="font-display text-4xl md:text-5xl font-light leading-tight tracking-tight text-[--color-text] mb-6 reveal">
+        Готовы обсудить проект?
+      </h2>
+      <p class="font-sans text-base text-[--color-text-muted] max-w-md mx-auto mb-8">
+        Первая встреча бесплатна. Расскажем о процессе, оценим задачу, предложим формат.
+      </p>
+      <a
+        href="/contacts"
+        class="inline-flex items-center gap-2 rounded-pill bg-[--color-primary] px-8 py-4 font-sans text-sm font-medium text-white tracking-wide transition-all duration-300 hover:bg-[--color-accent] active:scale-[0.97]"
+      >
+        Написать нам
+      </a>
+    </section>
+  </div>
+</Base>

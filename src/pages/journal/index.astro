@@ -1,0 +1,35 @@
+---
+import Base from '@/layouts/Base.astro'
+import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import ArticleCard from '@/components/ArticleCard.astro'
+import { getArticles } from '@/lib/content'
+
+const articles = await getArticles()
+---
+
+<Base
+  title="Журнал"
+  description="Статьи FL Bureau об архитектуре, дизайне, материалах и процессе."
+>
+  <div class="pt-28 md:pt-36 pb-10 container-pad max-w-[1440px] mx-auto">
+    <Breadcrumbs crumbs={[{ label: 'Журнал' }]} />
+
+    <div class="mt-10 mb-12">
+      <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-4">
+        Наш журнал
+      </p>
+      <h1 class="font-display text-5xl md:text-6xl font-light leading-tight tracking-tight text-[--color-text]">
+        Мысли об архитектуре
+      </h1>
+      <p class="mt-4 font-sans text-base text-[--color-text-muted] max-w-xl leading-relaxed">
+        Пишем о материалах, свете, процессе проектирования и всём, что формирует пространство.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {articles.map((article, i) => (
+        <ArticleCard article={article} index={i} />
+      ))}
+    </div>
+  </div>
+</Base>

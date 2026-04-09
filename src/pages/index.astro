@@ -1,17 +1,159 @@
 ---
+import Base from '@/layouts/Base.astro'
+import HeroSection from '@/components/HeroSection.astro'
+import ProjectCard from '@/components/ProjectCard.astro'
+import ArticleCard from '@/components/ArticleCard.astro'
+import Marquee from '@/components/Marquee.astro'
+import StatsCounter from '@/components/islands/StatsCounter'
+import { getFeaturedProjects, getArticles } from '@/lib/content'
 
+const featuredProjects = await getFeaturedProjects()
+const articles = (await getArticles()).slice(0, 3)
+
+const stats = [
+  { value: 120, label: 'Реализованных проектов', suffix: '+' },
+  { value: 9, label: 'Лет на рынке' },
+  { value: 15, label: 'Наград и премий' },
+  { value: 3, label: 'Страны присутствия' },
+]
+
+const marqueeItems = [
+  'Архитектон 2024',
+  'AD Russia Awards',
+  'Prix Versailles',
+  'АрхМосква',
+  'Residents Choice',
+  'Interior of the Year',
+]
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="Бюро архитектуры и дизайна"
+  description="FL Bureau — бюро архитектуры и дизайна интерьеров. Жилые, коммерческие и общественные проекты."
+  transparentNav={true}
+>
+  <!-- Hero -->
+  <HeroSection
+    headline={"Создаём пространства,\nкоторые живут"}
+    subline="Бюро архитектуры и дизайна интерьеров. Жилые, коммерческие, общественные проекты."
+    eyebrow="FL Bureau · Москва"
+  />
+
+  <!-- Stats -->
+  <section class="py-20 lg:py-28 container-pad max-w-[1440px] mx-auto">
+    <StatsCounter stats={stats} client:visible />
+  </section>
+
+  <!-- Featured projects -->
+  <section class="py-20 container-pad max-w-[1440px] mx-auto">
+    <div class="flex items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-3">
+          Избранные проекты
+        </p>
+        <h2 class="font-display text-4xl md:text-5xl font-light leading-tight tracking-tight text-[--color-text] reveal">
+          Наши работы
+        </h2>
+      </div>
+      <a
+        href="/portfolio"
+        class="hidden md:inline-flex items-center gap-2 font-sans text-sm font-medium text-[--color-primary] hover:text-[--color-accent] transition-colors"
+      >
+        Смотреть все →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {featuredProjects.map((project, i) => (
+        <ProjectCard project={project} index={i} />
+      ))}
+    </div>
+
+    <div class="mt-8 md:hidden text-center">
+      <a href="/portfolio" class="font-sans text-sm font-medium text-[--color-primary]">
+        Смотреть все проекты →
+      </a>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <Marquee items={marqueeItems} />
+
+  <!-- About teaser -->
+  <section class="py-20 lg:py-28 container-pad max-w-[1440px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-4">
+          О бюро
+        </p>
+        <h2 class="font-display text-4xl md:text-5xl font-light leading-tight tracking-tight text-[--color-text]">
+          Пространство — это <em class="italic">форма мысли</em>
+        </h2>
+        <p class="mt-6 font-sans text-base text-[--color-text-muted] leading-relaxed">
+          FL Bureau основано в 2015 году. Мы занимаемся дизайном интерьеров и архитектурным проектированием — от частных домов до библиотек и отелей. Нас интересует пространство, которое остаётся красивым и удобным через 20 лет.
+        </p>
+        <a
+          href="/about"
+          class="mt-8 inline-flex items-center gap-2 rounded-pill border border-[--color-border] px-7 py-3 font-sans text-sm font-medium text-[--color-text] transition-all duration-300 hover:border-[--color-primary] hover:text-[--color-primary]"
+        >
+          Подробнее о бюро
+        </a>
+      </div>
+      <div class="aspect-[4/3] overflow-hidden rounded-card reveal" style="transition-delay: 100ms">
+        <img
+          src="https://picsum.photos/800/600?random=400"
+          alt="Студия FL Bureau"
+          class="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal preview -->
+  <section class="py-20 container-pad max-w-[1440px] mx-auto">
+    <div class="flex items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-text-muted] mb-3">
+          Журнал
+        </p>
+        <h2 class="font-display text-4xl md:text-5xl font-light leading-tight tracking-tight text-[--color-text] reveal">
+          Мысли об архитектуре
+        </h2>
+      </div>
+      <a
+        href="/journal"
+        class="hidden md:inline-flex items-center gap-2 font-sans text-sm font-medium text-[--color-primary] hover:text-[--color-accent] transition-colors"
+      >
+        Все статьи →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {articles.map((article, i) => (
+        <ArticleCard article={article} index={i} />
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 lg:py-32 bg-[--color-text]">
+    <div class="container-pad max-w-[1440px] mx-auto text-center">
+      <p class="font-sans text-xs font-medium uppercase tracking-widest text-[--color-primary-dim] mb-4">
+        Начнём работу
+      </p>
+      <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-light leading-tight tracking-tight text-white max-w-2xl mx-auto">
+        Есть идея? <em class="italic">Расскажите нам</em>
+      </h2>
+      <p class="mt-6 font-sans text-base text-[rgba(247,244,240,0.7)] max-w-md mx-auto leading-relaxed">
+        Первая встреча — бесплатно. Обсудим вашу задачу и предложим подходящий формат работы.
+      </p>
+      <a
+        href="/contacts"
+        class="mt-10 inline-flex items-center gap-2 rounded-pill bg-[--color-primary] px-10 py-4 font-sans text-sm font-medium text-white tracking-wide transition-all duration-300 hover:bg-[--color-accent] active:scale-[0.97]"
+      >
+        Написать нам
+      </a>
+    </div>
+  </section>
+</Base>
